@@ -53,3 +53,15 @@ Rules for every milestone:
 - `POST /datasets/{dataset_id}/chart-suggestions`
 - `GET /datasets/{dataset_id}/charts/{chart_id}`
 
+### Running the app
+To run the app you have to:
+1. Install uv (https://docs.astral.sh/uv/getting-started/installation/)
+2. Install dependencies:
+   ```bash
+   uv sync
+3. Start the server:
+uv run uvicorn app.main:app --reload (or uv run fastapi dev, i have setup the app entrypoint in your toml files)
+4. The API is at http://localhost:8000, interactive docs at http://localhost:8000/docs
+5. To run the tests:
+  - uv run pytest
+  - uv run ruff check .
