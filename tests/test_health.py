@@ -1,6 +1,10 @@
 import httpx
+import json
+from fastapi.testclient import TestClient
+from app.main import create_app
 
-
-def test_health():
-    #assert httpx.get("http://localhost:8000/health").text == '{"status":"ok"}'
-    assert httpx.get("http://localhost:8000/health").status_code == 200
+def test_client_health():
+    client = TestClient(create_app())
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
