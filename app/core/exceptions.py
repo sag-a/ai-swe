@@ -7,6 +7,12 @@ class UnparseableDatasetException(DatasetError):
 class EmptyDatasetError(DatasetError):
     """The dataset is empty."""
 
-
 class FileTooLargeError(DatasetError): 
     """File is too large """
+
+class DatasetNotFoundError(DatasetError):
+    """Dataset not found"""
+
+
+class DuplicateDatasetError(DatasetError):
+    """Duplicate dataset"""
