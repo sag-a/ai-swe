@@ -13,7 +13,10 @@ from app.core.exceptions import (
 
 settings = get_settings()
 
-async def validate_file(file_name:str, file_size:int):
+def validation_pipeline(file_name:str, file_size: int):
+    validate_file(file_name=file_name,file_size=file_size)
+
+def validate_file(file_name:str, file_size:int):
     file_type_suffix = Path(file_name).suffix
     if file_type_suffix.lower() not in settings.allowed_file_types:
         raise UnparseableDatasetException
@@ -23,9 +26,9 @@ async def validate_file(file_name:str, file_size:int):
         raise EmptyDatasetError
 
 
-async def parse_csv(file: bytes)-> DataFrame:
+def parse_csv(file_bytes: bytes)-> DataFrame:
     try:
-        df = pd.read_csv(BytesIO(file))
+        df = pd.read_csv(BytesIO(file_bytes))
     except pd.errors.EmptyDataError as e:
         raise EmptyDatasetError("Dataset is empty") from e
     except pd.errors.ParserError as e:
@@ -34,3 +37,4 @@ async def parse_csv(file: bytes)-> DataFrame:
         raise UnparseableDatasetException("File not supported") from e
 
     return df
+

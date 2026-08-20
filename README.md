@@ -4,6 +4,10 @@ This workspace is a learning scaffold for a junior AI engineer who will build th
 
 The final app is a Python webapp where users upload messy sales CSV data, the backend profiles and cleans it, and an AI adapter recommends useful visualizations. The important teaching goal is not only "make it work"; it is to practice clean backend structure, validation, testing, and responsible AI boundaries.
 
+## where profiling runs
+
+The profiling happens upon dataset upload; this means that the server will profile any acceptable dataset. The cost is paid by the uploader as they have to wait for the dataset to be profiled before they get an answer(when the user uploads a file - they dont want the profile as a response; they only want the UploadResponse, the best implementation would be to create only the necessary profile needed for the uploadresponse and run the more in depth one that creates the full dataset object when the get dataset request is made. this stays as a TODO for now.). In the current design there is caching (we load the profile in memory). If a user downloads the dataset, changes it abit and then reuploads, the app will create a new entry. The same applies if the user just changes the name of the dataset - new name/edits to the file -> new entry. 
+
 ## Milestone Order
 
 1. `milestones/01_project_foundation/markdown.md`
