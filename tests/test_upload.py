@@ -1,7 +1,8 @@
+
 import pandas as pd
 from fastapi.testclient import TestClient
 
-# from pytest import MonkeyPatch
+from app import utils
 from app.main import create_app
 
 payload = pd.DataFrame({
@@ -82,6 +83,8 @@ def test_size_limit(monkeypatch):
     
     from app.core.config import Settings
     from app.services import dataset_validation
+    monkeypatch.setattr(utils, "settings", Settings(max_allowed_file_size_bytes=19))
+
     
     monkeypatch.setattr(
     dataset_validation, "settings", Settings(max_allowed_file_size_bytes=19)
