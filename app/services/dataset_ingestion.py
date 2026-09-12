@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from app. services.profiling_service import profiling_service
 
 from app.core.dataset import Dataset
-from app.repositories.data_engine import (
+from app.repositories.data_engine_legacy import (
     generate_content_hash,
     generate_dataset_id,
 )

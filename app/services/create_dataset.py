@@ -1,17 +1,17 @@
 from uuid import UUID
 
 from app.core.dataset import Dataset
-from app.repositories.data_engine import (
+from app.repositories.data_engine_legacy import (
     delete_dataset_uuid,
     ensure_exists,
     ensure_not_duplicate,
     save_dataset,
 )
-from app.repositories.memory import Memory
+from app.repositories.datarepository import DatasetRepository
 from app.services.dataset_ingestion import ingest_dataset
 
 
-async def create_dataset(file_bytes: bytes, name: str, repo: Memory) -> Dataset:
+async def create_dataset(file_bytes: bytes, name: str, repo: DatasetRepository) -> Dataset:
 
     dataset = ingest_dataset(file_bytes=file_bytes, dataset_name=name)
     await ensure_not_duplicate(dataset_id=dataset.id, repo=repo)
@@ -19,7 +19,7 @@ async def create_dataset(file_bytes: bytes, name: str, repo: Memory) -> Dataset:
     return dataset
 
 
-async def update_dataset (dataset_id: UUID, file_bytes: bytes, name: str, repo: Memory) -> Dataset:
+async def update_dataset (dataset_id: UUID, file_bytes: bytes, name: str, repo: DatasetRepository) -> Dataset:
 
     dataset = ingest_dataset(file_bytes=file_bytes, dataset_name=name)
     await ensure_exists(dataset_id=dataset_id, repo=repo)

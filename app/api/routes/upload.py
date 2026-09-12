@@ -11,15 +11,15 @@ from app.core.exceptions import (
     FileTooLargeError,
     UnparseableDatasetException,
 )
-from app.repositories.memory import Memory, get_memory
+from app.repositories.datarepository import DatasetRepository
+from app.repositories.repo import get_repo
 from app.schemas.response import UploadResponse
 from app.services.create_dataset import create_dataset, update_dataset
 from app.utils import validate_file
-
 router = APIRouter(tags=["dataset upload"])
 
 @router.post("/datasets/upload", status_code=201, response_model=UploadResponse)
-async def upload_dataset(file: UploadFile, repo: Annotated[Memory, Depends(get_memory)]) -> UploadResponse:
+async def upload_dataset(file: UploadFile, repo: Annotated[DatasetRepository, Depends(get_repo)]) -> UploadResponse:
     """
     Upload dataset function. Takes in the file from the request, 
     Runs a rough validation, and returns an Upload Response object.
@@ -57,7 +57,7 @@ async def upload_dataset(file: UploadFile, repo: Annotated[Memory, Depends(get_m
 
 
 @router.put("/datasets/{dataset_id}/update", status_code=200, response_model= UploadResponse)
-async def put_dataset(file: UploadFile, dataset_id: UUID, repo: Annotated[Memory, Depends(get_memory)]) -> UploadResponse:
+async def put_dataset(file: UploadFile, dataset_id: UUID, repo: Annotated[DatasetRepository, Depends(get_repo)]) -> UploadResponse:
     """
     Basically upload and then delete as the id is created based on the contents plus the name of the file
     """
