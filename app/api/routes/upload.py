@@ -16,6 +16,7 @@ from app.repositories.repo import get_repo
 from app.schemas.response import UploadResponse
 from app.services.create_dataset import create_dataset, update_dataset
 from app.utils import validate_file
+
 router = APIRouter(tags=["dataset upload"])
 
 @router.post("/datasets/upload", status_code=201, response_model=UploadResponse)
@@ -34,7 +35,7 @@ async def upload_dataset(file: UploadFile, repo: Annotated[DatasetRepository, De
         if not file.filename:
             raise HTTPException(400, "Missing filename")
         validate_file(file_name=file.filename, file_size=len(file_bytes))
-        dataset = await create_dataset(file_bytes=file_bytes, name=file.filename, repo=repo)
+        dataset = create_dataset(file_bytes=file_bytes, name=file.filename, repo=repo)
         response = UploadResponse(
             column_count= dataset.profile.cols,
             dataset_id= dataset.id,
@@ -66,7 +67,7 @@ async def put_dataset(file: UploadFile, dataset_id: UUID, repo: Annotated[Datase
         if not file.filename:
             raise HTTPException(400, "Missing filename")
         validate_file(file_name=file.filename, file_size=len(file_bytes))
-        dataset = await update_dataset(dataset_id=dataset_id, file_bytes=file_bytes, name=file.filename, repo=repo)
+        dataset = update_dataset(dataset_id=dataset_id, file_bytes=file_bytes, name=file.filename, repo=repo)
         response = UploadResponse(
             column_count= dataset.profile.cols,
             dataset_id= dataset.id,

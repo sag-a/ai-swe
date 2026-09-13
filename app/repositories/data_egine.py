@@ -1,8 +1,12 @@
+from functools import lru_cache
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from functools import lru_cache
+
 from app.core.config import get_settings
+
 config = get_settings()
+
 def create_url(
         user:str,
         password:str,

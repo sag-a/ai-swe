@@ -16,3 +16,6 @@ class DatasetNotFoundError(DatasetError):
 
 class DuplicateDatasetError(DatasetError):
     """Duplicate dataset"""
+
+class DatasetCorruptedError(DatasetError):
+    """Corrupted dataset"""

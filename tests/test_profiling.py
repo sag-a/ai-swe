@@ -2,7 +2,10 @@ from uuid import UUID
 
 import pandas as pd
 
-from app.repositories.data_engine_legacy import generate_content_hash, generate_dataset_id
+from app.repositories.data_engine_legacy import (
+    generate_content_hash,
+    generate_dataset_id,
+)
 from app.services.profiling_service import profiling_service
 
 
