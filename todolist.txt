@@ -1,0 +1,7 @@
+so given what my coach has said these are the steps i need to take 
+
+To develop against Postgres you need a Postgres running. On WSL you do not want that installed natively. So the first container you write is the database one, before any SQLAlchemy code:
+
+Postgres in compose — ~12 lines, no Dockerfile. Teaches you image, port mapping, env vars, named volume. You get a real DB to develop against and a concrete answer to "what is a container."
+SQLAlchemy migration — the actual work, against that container.
+Dockerfile for the app, join it to the compose network — build, layers, service-to-service DNS.

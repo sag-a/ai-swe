@@ -1,0 +1,21 @@
+# Use postgres/example user/password credentials
+
+services:
+
+  ai_swe_db:
+    image: postgres:18
+    container_name: ai_swe_db
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
