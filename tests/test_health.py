@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
+
 from app.main import create_app
+
 
 def test_client_health():
     client = TestClient(create_app())
