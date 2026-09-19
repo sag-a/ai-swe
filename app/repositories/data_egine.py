@@ -23,7 +23,7 @@ def create_url(
 
 @lru_cache
 def get_engine():
-    url = create_url(user=config.db_username, password=config.db_password, host="localhost", port=5432, database="ai_swe_db") 
+    url = create_url(user=config.db_username, password=config.db_password, host=config.db_host, port=config.db_port, database=config.db_name) 
     return create_engine(url, pool_size=10, pool_timeout=3600)
 
 SessionFactory = sessionmaker(bind=get_engine())

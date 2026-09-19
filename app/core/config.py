@@ -9,7 +9,10 @@ class Settings(BaseSettings):
     allowed_file_types: set[str] = {".csv"}
     db_username: str
     db_password: str
-    
+    db_host: str = "localhost"
+    db_port: int = 5432
+    db_name: str = "ai_swe_db"
+
 
 
 # this caches the settings so it only builds them once;
